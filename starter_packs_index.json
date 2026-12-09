@@ -255,6 +255,297 @@
       },
       "fileName": "DamagedHelmet.glb",
       "filePath": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/DamagedHelmet/glTF-Binary/DamagedHelmet.glb"
+    },
+    {
+      "id": "pack_trade_plumbing_v1",
+      "title": "مخطط تأسيس سباكة حمام قياسي (PPR بارد/ساخن + صرف PVC)",
+      "description": "مخطط فيكتور SVG عملي يوضح ارتفاعات وميول خطوط التغذية والصرف القياسية وتوزيع الأجهزة الصحية.",
+      "type": "professionalWork",
+      "categoryScope": "profession",
+      "fieldName": "السباكة وتمديدات المياه",
+      "skills": [
+        "سباكة",
+        "PPR",
+        "صرف صحي",
+        "SVG"
+      ],
+      "versionTag": "v1.0",
+      "licenseScope": "commercialAndPersonal",
+      "creator": {
+        "creatorId": "pack_fulk_plumbing",
+        "creatorName": "شبكة الحرفيين المفتوحة — فُلك",
+        "creatorTitle": "فنيو ومهندسو سباكة",
+        "contactInfo": "https://github.com/alaaziadn/fulk-open-starter-packs",
+        "profileHandle": "@alaaziadn"
+      },
+      "fileName": "plumbing_bathroom_layout.svg",
+      "fileSizeBytes": 1993,
+      "fileSha256": "a8b639ca99cffcbcfacb2d34853168d62267b67e85c00281b4e39ce2d47e99af",
+      "filePath": "https://raw.githubusercontent.com/alaaziadn/fulk-open-starter-packs/main/trades/plumbing_bathroom_layout.svg"
+    },
+    {
+      "id": "pack_trade_car_obd2_v1",
+      "title": "دليل تشخيص أعطال السيارات OBD-II وإجراءات الفحص",
+      "description": "جدول مرجعي عملي CSV لأشهر أكواد أعطال المحرك والأسباب المحتملة وخطوات الفحص الميداني.",
+      "type": "professionalWork",
+      "categoryScope": "profession",
+      "fieldName": "ميكانيكا وكهرباء السيارات",
+      "skills": [
+        "ميكانيكا السيارات",
+        "OBD-II",
+        "تشخيص أعطال"
+      ],
+      "versionTag": "v1.0",
+      "licenseScope": "commercialAndPersonal",
+      "creator": {
+        "creatorId": "pack_fulk_auto",
+        "creatorName": "ورشة فُلك المفتوحة للسيارات",
+        "creatorTitle": "مهندسو وفنيو ميكانيكا سيارات",
+        "contactInfo": "https://github.com/alaaziadn/fulk-open-starter-packs",
+        "profileHandle": "@alaaziadn"
+      },
+      "fileName": "car_obd2_diagnostics.csv",
+      "fileSizeBytes": 1465,
+      "fileSha256": "366c87af89ae61a959416dfdfcef3cfdfe296cee602ce4cc224808bc88a89441",
+      "filePath": "https://raw.githubusercontent.com/alaaziadn/fulk-open-starter-packs/main/trades/car_obd2_diagnostics.csv"
+    },
+    {
+      "id": "pack_trade_tailoring_v1",
+      "title": "باترون قص قياسي: قميص كلاسيكي (مقاس M) جاهز للطباعة SVG",
+      "description": "ملف باترون متجه بمقاسات الأمام والخلف والكم وسماح الخياطة لتعليم الخياطة والتفصيل.",
+      "type": "professionalWork",
+      "categoryScope": "hobby",
+      "fieldName": "الخياطة والتفصيل والأزياء",
+      "skills": [
+        "خياطة",
+        "تفصيل",
+        "باترون",
+        "SVG"
+      ],
+      "versionTag": "v1.0",
+      "licenseScope": "commercialAndPersonal",
+      "creator": {
+        "creatorId": "pack_fulk_tailor",
+        "creatorName": "دار التفصيل المفتوحة — فُلك",
+        "creatorTitle": "مصممو أزياء وباترون",
+        "contactInfo": "https://github.com/alaaziadn/fulk-open-starter-packs",
+        "profileHandle": "@alaaziadn"
+      },
+      "fileName": "tailoring_shirt_pattern.svg",
+      "fileSizeBytes": 1392,
+      "fileSha256": "6c0cf0580e605636362846479a252f684a4d770cc6ffe54525ad507b5d9c4d70",
+      "filePath": "https://raw.githubusercontent.com/alaaziadn/fulk-open-starter-packs/main/trades/tailoring_shirt_pattern.svg"
+    },
+    {
+      "id": "pack_biz_feasibility_v1",
+      "title": "حاسبة دراسة الجدوى ونقطة التعادل والتدفقات النقدية (أوفلاين)",
+      "description": "أداة ويب تفاعلية للمشاريع الصغيرة والمحاسبة تحسب هامش الربح ونقطة التعادل وفترة استرداد رأس المال.",
+      "type": "professionalWork",
+      "categoryScope": "profession",
+      "fieldName": "المحاسبة وإدارة المشاريع الصغيرة",
+      "skills": [
+        "محاسبة",
+        "دراسة جدوى",
+        "نقطة التعادل",
+        "ريادة أعمال"
+      ],
+      "versionTag": "v1.0",
+      "licenseScope": "commercialAndPersonal",
+      "creator": {
+        "creatorId": "pack_fulk_biz",
+        "creatorName": "مركز فُلك لريادة الأعمال",
+        "creatorTitle": "مستشارو جدوى ومحاسبة",
+        "contactInfo": "https://github.com/alaaziadn/fulk-open-starter-packs",
+        "profileHandle": "@alaaziadn"
+      },
+      "fileName": "feasibility_cashflow_calc.html",
+      "fileSizeBytes": 3227,
+      "fileSha256": "61e790ab1afc64a2bf53ad010f90d025af58a99f7824a574bd3f0bb04664c277",
+      "filePath": "https://raw.githubusercontent.com/alaaziadn/fulk-open-starter-packs/main/business_accounting/feasibility_cashflow_calc.html"
+    },
+    {
+      "id": "pack_civil_boq_v1",
+      "title": "جدول حصر كميات وتشطيب شقة 100 م² (BOQ قياسي)",
+      "description": "مقايسة تشطيبات مدنية كاملة (سباكة، كهرباء، محارة، سيراميك، دهانات، ألوميتال) بصيغة CSV قابلة للتعديل.",
+      "type": "professionalWork",
+      "categoryScope": "profession",
+      "fieldName": "الهندسة المدنية والعمارة والمقاولات",
+      "skills": [
+        "هندسة مدنية",
+        "حصر كميات",
+        "تشطيبات",
+        "BOQ"
+      ],
+      "versionTag": "v1.0",
+      "licenseScope": "commercialAndPersonal",
+      "creator": {
+        "creatorId": "pack_fulk_civil",
+        "creatorName": "مكتب الهندسة المدنية المفتوح — فُلك",
+        "creatorTitle": "مهندسو مدني ومقاولات",
+        "contactInfo": "https://github.com/alaaziadn/fulk-open-starter-packs",
+        "profileHandle": "@alaaziadn"
+      },
+      "fileName": "civil_finishing_boq.csv",
+      "fileSizeBytes": 956,
+      "fileSha256": "4c1969ef9b869b13d22c6f226662bea732c0e379ecd12fd70aec6c2e96da29c9",
+      "filePath": "https://raw.githubusercontent.com/alaaziadn/fulk-open-starter-packs/main/engineering_agriculture/civil_finishing_boq.csv"
+    },
+    {
+      "id": "pack_food_batch_calc_v1",
+      "title": "حاسبة نسب الخلط وتكلفة الدفعة (الصناعات الغذائية والمنظفات)",
+      "description": "أداة تشغيلية أوفلاين لحساب أوزان المادة الفعالة والمثبت والمذيب وتكلفة العبوة الواحدة.",
+      "type": "professionalWork",
+      "categoryScope": "profession",
+      "fieldName": "الصناعات الغذائية والمنظفات",
+      "skills": [
+        "صناعات غذائية",
+        "منظفات",
+        "حساب تكاليف",
+        "جودة"
+      ],
+      "versionTag": "v1.0",
+      "licenseScope": "commercialAndPersonal",
+      "creator": {
+        "creatorId": "pack_fulk_food",
+        "creatorName": "مختبر التصنيع الغذائي — فُلك",
+        "creatorTitle": "مهندسو صناعات غذائية وكيميائية",
+        "contactInfo": "https://github.com/alaaziadn/fulk-open-starter-packs",
+        "profileHandle": "@alaaziadn"
+      },
+      "fileName": "food_manufacturing_batch_calc.html",
+      "fileSizeBytes": 3076,
+      "fileSha256": "879b3036f9d16e0ee7b5857f4b3d24f1a6ceb0122efdc7abd6518faae56e01f7",
+      "filePath": "https://raw.githubusercontent.com/alaaziadn/fulk-open-starter-packs/main/engineering_agriculture/food_manufacturing_batch_calc.html"
+    },
+    {
+      "id": "pack_edu_stem_quiz_v1",
+      "title": "قالب اختبار تفاعلي STEM أوفلاين بتصحيح فوري للمعلمين",
+      "description": "نموذج HTML/JS جاهز يمكن للمعلمين تعديل أسئلته وتشغيله للطلاب بدون إنترنت.",
+      "type": "professionalWork",
+      "categoryScope": "profession",
+      "fieldName": "التعليم ومعلم العلوم والرياضيات (STEM)",
+      "skills": [
+        "STEM",
+        "تعليم",
+        "اختبار تفاعلي",
+        "HTML5"
+      ],
+      "versionTag": "v1.0",
+      "licenseScope": "commercialAndPersonal",
+      "creator": {
+        "creatorId": "pack_fulk_edu",
+        "creatorName": "أكاديمية المعلمين المفتوحة — فُلك",
+        "creatorTitle": "معلمو علوم ورياضيات STEM",
+        "contactInfo": "https://github.com/alaaziadn/fulk-open-starter-packs",
+        "profileHandle": "@alaaziadn"
+      },
+      "fileName": "stem_interactive_quiz_template.html",
+      "fileSizeBytes": 2322,
+      "fileSha256": "11adfb6c33e1eb6d00ca070f2ea0d6911024dabc30697e4c3c6ffe11714be63b",
+      "filePath": "https://raw.githubusercontent.com/alaaziadn/fulk-open-starter-packs/main/education_health/stem_interactive_quiz_template.html"
+    },
+    {
+      "id": "pack_health_first_aid_v1",
+      "title": "بروتوكول الإسعافات الأولية DR ABC ومرجع القيم الطبيعية للتحاليل",
+      "description": "ملخص مرجعي عملي للتمريض والإسعافات الأولية وقراءة مؤشرات التحاليل المخبرية الشائعة.",
+      "type": "bookOrArticle",
+      "categoryScope": "profession",
+      "fieldName": "التمريض والإسعافات الأولية والتحاليل الطبية",
+      "skills": [
+        "إسعافات أولية",
+        "تمريض",
+        "تحاليل طبية"
+      ],
+      "versionTag": "v1.0",
+      "licenseScope": "commercialAndPersonal",
+      "creator": {
+        "creatorId": "pack_fulk_health",
+        "creatorName": "الموسوعة الصحية المفتوحة — فُلك",
+        "creatorTitle": "أطباء وممارسو رعاية صحية",
+        "contactInfo": "https://github.com/alaaziadn/fulk-open-starter-packs",
+        "profileHandle": "@alaaziadn"
+      },
+      "fileName": "first_aid_lab_reference.md",
+      "fileSizeBytes": 1062,
+      "fileSha256": "cc6eacf5abce38f518fcb50305e147a5d37cf1dc399b7010ef25f4079c18d167",
+      "filePath": "https://raw.githubusercontent.com/alaaziadn/fulk-open-starter-packs/main/education_health/first_aid_lab_reference.md"
+    },
+    {
+      "id": "pack_agri_poultry_v1",
+      "title": "جدول تربية الدواجن الأسبوعي (الحرارة، الرطوبة، الأعلاف، التحصينات)",
+      "description": "خطة متابعة قياسية CSV لدورات التسمين تضمن ضبط التحويل الغذائي FCR ومواعيد التحصين.",
+      "type": "bookOrArticle",
+      "categoryScope": "profession",
+      "fieldName": "تربية الدواجن والثروة الحيوانية",
+      "skills": [
+        "دواجن",
+        "ثروة حيوانية",
+        "تحصينات",
+        "أعلاف"
+      ],
+      "versionTag": "v1.0",
+      "licenseScope": "commercialAndPersonal",
+      "creator": {
+        "creatorId": "pack_fulk_poultry",
+        "creatorName": "مركز الإنتاج الحيواني — فُلك",
+        "creatorTitle": "أطباء بيطريون ومهندسو دواجن",
+        "contactInfo": "https://github.com/alaaziadn/fulk-open-starter-packs",
+        "profileHandle": "@alaaziadn"
+      },
+      "fileName": "poultry_vaccination_schedule.csv",
+      "fileSizeBytes": 650,
+      "fileSha256": "5f186852dc1ab7fc296aa0ac2a2f7062dc9ab0cc7f63cf780f159ec97f055da0",
+      "filePath": "https://raw.githubusercontent.com/alaaziadn/fulk-open-starter-packs/main/engineering_agriculture/poultry_vaccination_schedule.csv"
+    },
+    {
+      "id": "pack_3d_khronos_truck_v1",
+      "title": "مجسم 3D متحرك: شاحنة هندسية قياسية (Khronos CesiumMilkTruck)",
+      "description": "نموذج 3D مفتوح المصدر بصيغة GLB يضم حركة عجلات ومواد قياسية للتعلم والدمج في المحاكاة.",
+      "type": "model3d",
+      "categoryScope": "profession",
+      "fieldName": "النمذجة ثلاثية الأبعاد والمركبات",
+      "skills": [
+        "Blender",
+        "3D",
+        "GLB",
+        "Animation"
+      ],
+      "versionTag": "v1.0",
+      "licenseScope": "commercialAndPersonal",
+      "creator": {
+        "creatorId": "khronos_cesium",
+        "creatorName": "Cesium / KhronosGroup",
+        "creatorTitle": "نموذج 3D مفتوح المصدر (CC-BY 4.0)",
+        "contactInfo": "https://github.com/KhronosGroup/glTF-Sample-Assets",
+        "profileHandle": "@KhronosGroup"
+      },
+      "fileName": "CesiumMilkTruck.glb",
+      "filePath": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/CesiumMilkTruck/glTF-Binary/CesiumMilkTruck.glb"
+    },
+    {
+      "id": "pack_3d_khronos_camera_v1",
+      "title": "مجسم 3D واقعي: كاميرا كلاسيكية PBR (Khronos AntiqueCamera)",
+      "description": "نموذج 3D عالي الدقة للتصوير الفوتوغرافي والمنتجات بصيغة GLB مفتوح المصدر.",
+      "type": "model3d",
+      "categoryScope": "hobby",
+      "fieldName": "التصوير الفوتوغرافي والنمذجة 3D",
+      "skills": [
+        "التصوير الفوتوغرافي",
+        "Blender",
+        "3D",
+        "GLB"
+      ],
+      "versionTag": "v1.0",
+      "licenseScope": "commercialAndPersonal",
+      "creator": {
+        "creatorId": "khronos_camera",
+        "creatorName": "KhronosGroup Contributors",
+        "creatorTitle": "نموذج 3D مفتوح المصدر (CC0)",
+        "contactInfo": "https://github.com/KhronosGroup/glTF-Sample-Assets",
+        "profileHandle": "@KhronosGroup"
+      },
+      "fileName": "AntiqueCamera.glb",
+      "filePath": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/AntiqueCamera/glTF-Binary/AntiqueCamera.glb"
     }
   ]
 }

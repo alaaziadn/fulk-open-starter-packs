@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>حاسبة نسب الخلط وتكلفة الدفعة (الصناعات الغذائية والمنظفات)</title>
+  <style>
+    body { font-family: system-ui, "Cairo", sans-serif; margin: 0; padding: 20px; background: #141821; color: #f8fafc; }
+    .box { max-width: 640px; margin: auto; background: #1e2433; border-radius: 16px; padding: 20px; border: 1px solid #334155; }
+    input { width: 100%; padding: 10px; margin-top: 6px; border-radius: 10px; border: 1px solid #475569; background: #0f172a; color: #fff; box-sizing: border-box; }
+    button { margin-top: 14px; width: 100%; padding: 12px; border: none; border-radius: 10px; background: #ff8f00; color: #141821; font-weight: 800; cursor: pointer; }
+    .res { margin-top: 14px; padding: 14px; border-radius: 12px; background: rgba(255, 143, 0, 0.14); border: 1px solid rgba(255, 143, 0, 0.4); }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1 style="margin-top:0;">حاسبة تشغيل الدفعة الإنتاجية (Batch Calculator)</h1>
+    <label>وزن الدفعة المطلوبة (كجم): <input id="batchKg" type="number" value="100" /></label>
+    <label>نسبة المادة الفعالة (%): <input id="activePct" type="number" value="14" /></label>
+    <label>نسبة المادة الحافظة / المثبت (%): <input id="presPct" type="number" value="0.5" step="0.1" /></label>
+    <label>تكلفة الخامات الإجمالية للدفعة: <input id="rawCost" type="number" value="2400" /></label>
+    <label>وزن العبوة الواحدة (جم): <input id="packG" type="number" value="500" /></label>
+    <button onclick="calcBatch()">احسب مقادير الدفعة</button>
+    <div id="out" class="res"></div>
+  </div>
+  <script>
+    function calcBatch() {
+      const kg = +document.getElementById('batchKg').value || 0;
+      const aPct = +document.getElementById('activePct').value || 0;
+      const pPct = +document.getElementById('presPct').value || 0;
+      const cost = +document.getElementById('rawCost').value || 0;
+      const packG = +document.getElementById('packG').value || 500;
+
+      const activeKg = (kg * aPct / 100).toFixed(2);
+      const presG = Math.round(kg * 1000 * pPct / 100);
+      const waterKg = (kg - (kg * (aPct + pPct) / 100)).toFixed(2);
+      const packsCount = Math.floor((kg * 1000) / packG);
+      const unitCost = packsCount > 0 ? (cost / packsCount).toFixed(2) : 0;
+
+      document.getElementById('out').innerHTML = `
+        • وزن المادة الفعالة: <b>${activeKg} كجم</b><br/>
+        • وزن المثبت / المادة الحافظة: <b>${presG} جم</b><br/>
+        • وزن المذيب / الماء المقطر: <b>${waterKg} كجم</b><br/>
+        • عدد العبوات الناتجة: <b>${packsCount} عبوة</b> (تكلفة العبوة: <b>${unitCost}</b>)
+      `;
+    }
+    calcBatch();
+  </script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>قالب اختبار تفاعلي STEM للمعلمين — فُلك</title>
+  <style>
+    body { font-family: system-ui, "Cairo", sans-serif; margin: 0; padding: 20px; background: #0f172a; color: #f8fafc; }
+    .quiz { max-width: 680px; margin: auto; background: #1e293b; border-radius: 16px; padding: 20px; }
+    .q { margin-bottom: 16px; padding: 12px; border-radius: 12px; background: #0f172a; }
+    label { display: block; margin-top: 6px; cursor: pointer; }
+    button { width: 100%; padding: 12px; border: none; border-radius: 10px; background: #00bfa5; color: #042f2e; font-weight: 800; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="quiz">
+    <h1 style="margin-top:0;">اختبار تفاعلي أوفلاين (قابل للتخصيص للمعلمين)</h1>
+    <div id="questions"></div>
+    <button onclick="grade()">تصحيح الاختبار فوراً</button>
+    <p id="score" style="font-weight:bold;font-size:1.1rem;"></p>
+  </div>
+  <script>
+    const ITEMS = [
+      { q: '1. ما وحدة قياس القدرة الكهربائية؟', opts: ['الأمبير', 'الواط', 'الأوم'], ans: 1 },
+      { q: '2. أي غاز يمثّل النسبة الأكبر من الغلاف الجوي؟', opts: ['النيتروجين', 'الأكسجين', 'ثاني أكسيد الكربون'], ans: 0 },
+      { q: '3. عند مضاعفة الجهد مع ثبات المقاومة، فإن التيار:', opts: ['يقل للنصف', 'يتضاعف', 'يبقى ثابتاً'], ans: 1 },
+    ];
+    document.getElementById('questions').innerHTML = ITEMS.map((item, idx) => `
+      <div class="q">
+        <strong>${item.q}</strong>
+        ${item.opts.map((opt, oi) => `<label><input type="radio" name="q${idx}" value="${oi}" /> ${opt}</label>`).join('')}
+      </div>
+    `).join('');
+    function grade() {
+      let ok = 0;
+      ITEMS.forEach((item, idx) => {
+        const sel = document.querySelector(`input[name="q${idx}"]:checked`);
+        if (sel && +sel.value === item.ans) ok++;
+      });
+      document.getElementById('score').textContent = `النتيجة: ${ok} من ${ITEMS.length}`;
+    }
+  </script>
+</body>
+</html>
