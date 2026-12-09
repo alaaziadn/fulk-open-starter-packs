@@ -1,14 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 540" width="800" height="540">
-  <rect width="800" height="540" fill="#fffdf9"/>
-  <text x="760" y="36" text-anchor="end" font-family="sans-serif" font-size="20" font-weight="bold" fill="#1e293b">باترون قص قياسي: قميص كلاسيكي (مقاس M) — فُلك</text>
-  <!-- لوح الأمام -->
-  <path d="M100,90 L220,90 L250,140 L250,450 L100,450 Z" fill="#fce7f3" stroke="#db2777" stroke-width="2.5"/>
-  <text x="175" y="275" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#831843">لوح الأمام (×2) — طول 72 سم</text>
-  <!-- لوح الخلف -->
-  <path d="M310,80 L470,80 L500,140 L500,450 L310,450 Z" fill="#ede9fe" stroke="#7c3aed" stroke-width="2.5"/>
-  <text x="405" y="275" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#4c1d95">لوح الخلف (متني ×1) — عرض 52 سم</text>
-  <!-- الكم -->
-  <path d="M560,120 L710,120 L690,410 L580,410 Z" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
-  <text x="635" y="265" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#1e3a8a">الكم (×2) — طول 62 سم</text>
-  <text x="400" y="500" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#475569">ملاحظة: يضاف 1.5 سم سماح خياطة على جميع الأطراف</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 580" width="860" height="580">
+  <defs>
+    <pattern id="tgrid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#f1f5f9" stroke-width="0.8"/>
+    </pattern>
+  </defs>
+  <rect width="860" height="580" fill="#fffdf9"/>
+  <rect x="30" y="60" width="800" height="445" fill="url(#tgrid)" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="825" y="38" text-anchor="end" font-family="sans-serif" font-size="20" font-weight="bold" fill="#1e293b">باترون قص احترافي v1.1: قميص كلاسيكي (مقاس M — جدول مقاسات كامل)</text>
+
+  <path d="M80,95 L220,95 L260,155 L260,465 L80,465 Z" fill="#fce7f3" stroke="#db2777" stroke-width="2.5"/>
+  <text x="170" y="275" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#831843">لوح الأمام (×2)</text>
+  <text x="170" y="298" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#9d174d">الطول 72 سم • الصدر 27 سم</text>
+
+  <path d="M320,85 L490,85 L525,155 L525,465 L320,465 Z" fill="#ede9fe" stroke="#7c3aed" stroke-width="2.5"/>
+  <text x="422" y="275" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#4c1d95">لوح الخلف (متني ×1)</text>
+  <text x="422" y="298" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#5b21b6">العرض الكامل 52 سم • الكتف 46 سم</text>
+
+  <path d="M585,125 L765,125 L740,425 L610,425 Z" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+  <text x="675" y="265" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1e3a8a">الكم (×2)</text>
+  <text x="675" y="288" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1d4ed8">الطول 62 سم • الإسورة 22 سم</text>
+
+  <rect x="585" y="440" width="180" height="45" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="675" y="468" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#78350f">الياقة (40 سم × 7 سم)</text>
+
+  <rect x="30" y="518" width="800" height="46" rx="8" fill="#1e293b"/>
+  <text x="810" y="546" text-anchor="end" font-family="sans-serif" font-size="13" fill="#f8fafc">معدل القماش: 1.65م (عرض 150 سم) • سماح الخياطة: 1.5 سم جميع الأطراف • الأزرار: 7 أزرار قطر 11 مم</text>
 </svg>

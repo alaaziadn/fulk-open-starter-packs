@@ -3,49 +3,131 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>حاسبة دراسة الجدوى ونقطة التعادل — فُلك</title>
+  <title>استوديو دراسة الجدوى والتدفقات النقدية — فُلك v1.1</title>
   <style>
-    body { font-family: system-ui, "Cairo", sans-serif; margin: 0; padding: 20px; background: #0f172a; color: #f8fafc; }
-    .card { max-width: 680px; margin: auto; background: #1e293b; border-radius: 16px; padding: 20px; border: 1px solid #334155; }
-    label { display: block; margin-top: 12px; font-size: 0.9rem; color: #cbd5e1; }
-    input { width: 100%; padding: 10px; margin-top: 6px; border-radius: 10px; border: 1px solid #475569; background: #0f172a; color: #fff; box-sizing: border-box; }
-    button { margin-top: 16px; width: 100%; padding: 12px; border: none; border-radius: 10px; background: #1e88e5; color: #fff; font-weight: 800; cursor: pointer; }
-    .out { margin-top: 16px; padding: 14px; border-radius: 12px; background: rgba(30, 136, 229, 0.14); border: 1px solid rgba(30, 136, 229, 0.4); }
+    :root { --bg:#0b1120; --card:#131c31; --border:#253352; --text:#f1f5f9; --muted:#94a3b8; --primary:#3b82f6; --accent:#10b981; }
+    * { box-sizing:border-box; }
+    body { font-family:system-ui,"Cairo","Tajawal",sans-serif; margin:0; padding:18px; background:var(--bg); color:var(--text); }
+    .wrap { max-width:920px; margin:auto; display:grid; gap:16px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:18px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:12px; }
+    label { display:block; font-size:.82rem; color:var(--muted); }
+    input { width:100%; padding:9px 11px; margin-top:5px; border-radius:10px; border:1px solid var(--border); background:#0b1120; color:#fff; }
+    .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:10px; }
+    .kpi { background:#0b1120; border:1px solid var(--border); border-radius:12px; padding:12px; }
+    .kpi span { font-size:.78rem; color:var(--muted); display:block; }
+    .kpi strong { font-size:1.25rem; color:var(--accent); }
+    .actions { display:flex; gap:10px; flex-wrap:wrap; margin-top:12px; }
+    button { padding:10px 16px; border:none; border-radius:10px; font-weight:700; cursor:pointer; }
+    .btn-p { background:var(--primary); color:#fff; }
+    .btn-s { background:#1e293b; color:#fff; border:1px solid var(--border); }
+    table { width:100%; border-collapse:collapse; font-size:.86rem; }
+    th,td { padding:8px; text-align:right; border-bottom:1px solid var(--border); }
+    canvas { width:100%; height:220px; background:#0b1120; border-radius:12px; border:1px solid var(--border); }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h1 style="margin-top:0;">حاسبة دراسة الجدوى ونقطة التعادل (أوفلاين)</h1>
-    <label>رأس المال التأسيسي (ج.م / ر.س): <input id="capex" type="number" value="120000" /></label>
-    <label>التكاليف الثابتة الشهرية (إيجار + رواتب + كهرباء): <input id="fixed" type="number" value="18000" /></label>
-    <label>سعر بيع الوحدة / الخدمة: <input id="price" type="number" value="250" /></label>
-    <label>التكلفة المتغيرة للوحدة (خامات + تغليف): <input id="varCost" type="number" value="130" /></label>
-    <label>المبيعات الشهرية المتوقعة (عدد الوحدات): <input id="units" type="number" value="260" /></label>
-    <button onclick="runCalc()">احسب الجدوى المالية</button>
-    <div id="res" class="out"></div>
+  <div class="wrap">
+    <section class="card">
+      <h1 style="margin:0 0 6px;font-size:1.3rem;">استوديو دراسة الجدوى والتدفقات النقدية (v1.1)</h1>
+      <p style="margin:0 0 14px;color:var(--muted);font-size:.88rem;">تحليل نقطة التعادل، جدول التدفق النقدي لـ 6 أشهر، وتصدير CSV / طباعة</p>
+      <div class="grid">
+        <label>رأس المال التأسيسي <input id="capex" type="number" value="120000" oninput="run()" /></label>
+        <label>التكاليف الثابتة الشهرية <input id="fixed" type="number" value="18000" oninput="run()" /></label>
+        <label>سعر بيع الوحدة <input id="price" type="number" value="250" oninput="run()" /></label>
+        <label>التكلفة المتغيرة للوحدة <input id="varCost" type="number" value="130" oninput="run()" /></label>
+        <label>المبيعات الشهرية الأولية (وحدة) <input id="units" type="number" value="220" oninput="run()" /></label>
+        <label>نمو المبيعات الشهري (%) <input id="growth" type="number" value="10" oninput="run()" /></label>
+      </div>
+      <div class="actions">
+        <button class="btn-p" onclick="exportCsv()">تصدير التدفقات CSV</button>
+        <button class="btn-s" onclick="window.print()">طباعة التقرير PDF</button>
+      </div>
+    </section>
+
+    <section class="kpis" id="kpis"></section>
+
+    <section class="card">
+      <h2 style="margin:0 0 10px;font-size:1.05rem;">منحنى الإيرادات مقابل التكاليف التراكمية (6 أشهر)</h2>
+      <canvas id="chart" width="840" height="220"></canvas>
+    </section>
+
+    <section class="card">
+      <h2 style="margin:0 0 10px;font-size:1.05rem;">جدول التدفق النقدي الشهري</h2>
+      <table>
+        <thead><tr><th>الشهر</th><th>الوحدات</th><th>الإيراد</th><th>إجمالي التكاليف</th><th>صافي الشهر</th><th>الرصيد التراكمي</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </section>
   </div>
   <script>
-    function runCalc() {
+    let lastRows = [];
+    function run() {
       const capex = +document.getElementById('capex').value || 0;
       const fixed = +document.getElementById('fixed').value || 0;
       const price = +document.getElementById('price').value || 0;
       const varCost = +document.getElementById('varCost').value || 0;
-      const units = +document.getElementById('units').value || 0;
+      const baseUnits = +document.getElementById('units').value || 0;
+      const growth = (+document.getElementById('growth').value || 0) / 100;
 
       const margin = price - varCost;
-      const breakEvenUnits = margin > 0 ? Math.ceil(fixed / margin) : 0;
-      const monthlyProfit = (units * margin) - fixed;
-      const paybackMonths = monthlyProfit > 0 ? (capex / monthlyProfit).toFixed(1) : 'غير محقق';
+      const beUnits = margin > 0 ? Math.ceil(fixed / margin) : 0;
 
-      document.getElementById('res').innerHTML = `
-        <strong>المؤشرات المالية للمشروع:</strong><br/>
-        • هامش الربح للوحدة: <b>${margin.toLocaleString('ar-EG')}</b><br/>
-        • نقطة التعادل الشهرية: <b>${breakEvenUnits} وحدة</b><br/>
-        • صافي الربح الشهري المتوقع: <b>${monthlyProfit.toLocaleString('ar-EG')}</b><br/>
-        • فترة استرداد رأس المال: <b>${paybackMonths} شهر</b>
+      let cum = -capex;
+      lastRows = [];
+      for (let m = 1; m <= 6; m++) {
+        const u = Math.round(baseUnits * Math.pow(1 + growth, m - 1));
+        const rev = u * price;
+        const cost = fixed + u * varCost;
+        const net = rev - cost;
+        cum += net;
+        lastRows.push({ m, u, rev, cost, net, cum });
+      }
+
+      const m1Net = lastRows[0].net;
+      const roi = capex > 0 ? (((cum + capex) / capex) * 100).toFixed(1) : '0';
+      document.getElementById('kpis').innerHTML = `
+        <div class="kpi"><span>هامش مساهمة الوحدة</span><strong>${margin.toLocaleString('ar-EG')}</strong></div>
+        <div class="kpi"><span>نقطة التعادل الشهرية</span><strong>${beUnits} وحدة</strong></div>
+        <div class="kpi"><span>صافي الشهر الأول</span><strong style="color:${m1Net>=0?'#10b981':'#ef4444'}">${m1Net.toLocaleString('ar-EG')}</strong></div>
+        <div class="kpi"><span>العائد التراكمي (6 أشهر)</span><strong>${roi}%</strong></div>
       `;
+
+      document.getElementById('rows').innerHTML = lastRows.map(r => `
+        <tr>
+          <td>الشهر ${r.m}</td><td>${r.u}</td><td>${r.rev.toLocaleString('ar-EG')}</td>
+          <td>${r.cost.toLocaleString('ar-EG')}</td>
+          <td style="color:${r.net>=0?'#10b981':'#ef4444'}">${r.net.toLocaleString('ar-EG')}</td>
+          <td style="color:${r.cum>=0?'#10b981':'#f59e0b'}">${r.cum.toLocaleString('ar-EG')}</td>
+        </tr>
+      `).join('');
+
+      drawChart(lastRows);
     }
-    runCalc();
+
+    function drawChart(rows) {
+      const c = document.getElementById('chart'), ctx = c.getContext('2d');
+      ctx.clearRect(0, 0, c.width, c.height);
+      const maxV = Math.max(...rows.map(r => Math.max(r.rev, r.cost)), 1);
+      rows.forEach((r, i) => {
+        const x = 60 + i * 125;
+        const hRev = (r.rev / maxV) * 150;
+        const hCost = (r.cost / maxV) * 150;
+        ctx.fillStyle = '#3b82f6'; ctx.fillRect(x, 185 - hRev, 36, hRev);
+        ctx.fillStyle = '#f59e0b'; ctx.fillRect(x + 42, 185 - hCost, 36, hCost);
+        ctx.fillStyle = '#cbd5e1'; ctx.font = '12px sans-serif';
+        ctx.fillText('شهر ' + r.m, x + 22, 206);
+      });
+    }
+
+    function exportCsv() {
+      const csv = ['الشهر,الوحدات,الإيراد,التكاليف,الصافي,التراكمي', ...lastRows.map(r => `${r.m},${r.u},${r.rev},${r.cost},${r.net},${r.cum}`)].join('\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+      a.download = 'feasibility_6months.csv';
+      a.click();
+    }
+    run();
   </script>
 </body>
 </html>

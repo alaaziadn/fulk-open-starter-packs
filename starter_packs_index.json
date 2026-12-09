@@ -110,7 +110,7 @@
         "Solar PV",
         "LiFePO4"
       ],
-      "versionTag": "v1.0",
+      "versionTag": "v1.1",
       "licenseScope": "commercialAndPersonal",
       "creator": {
         "creatorId": "pack_fulk_eng_team",
@@ -120,8 +120,8 @@
         "profileHandle": "@alaaziadn"
       },
       "fileName": "solar_sizing_calculator.html",
-      "fileSizeBytes": 3148,
-      "fileSha256": "2c34eaece9e25e131bf5880ff4f01617d790edf4a7d7c01fd5f63edeb4cc0887",
+      "fileSizeBytes": 8036,
+      "fileSha256": "7327f30153205e36f6d7da3d730235e37b53be23c476a1a79c63428ceddc0079",
       "filePath": "https://raw.githubusercontent.com/alaaziadn/fulk-open-starter-packs/main/engineering_agriculture/solar_sizing_calculator.html"
     },
     {
@@ -269,7 +269,7 @@
         "صرف صحي",
         "SVG"
       ],
-      "versionTag": "v1.0",
+      "versionTag": "v1.1",
       "licenseScope": "commercialAndPersonal",
       "creator": {
         "creatorId": "pack_fulk_plumbing",
@@ -279,8 +279,8 @@
         "profileHandle": "@alaaziadn"
       },
       "fileName": "plumbing_bathroom_layout.svg",
-      "fileSizeBytes": 1993,
-      "fileSha256": "a8b639ca99cffcbcfacb2d34853168d62267b67e85c00281b4e39ce2d47e99af",
+      "fileSizeBytes": 3278,
+      "fileSha256": "512a71fe2e5c9b47540d8334bbd7994c9049a8daf23189a26fd0563e331d74ba",
       "filePath": "https://raw.githubusercontent.com/alaaziadn/fulk-open-starter-packs/main/trades/plumbing_bathroom_layout.svg"
     },
     {
@@ -322,7 +322,7 @@
         "باترون",
         "SVG"
       ],
-      "versionTag": "v1.0",
+      "versionTag": "v1.1",
       "licenseScope": "commercialAndPersonal",
       "creator": {
         "creatorId": "pack_fulk_tailor",
@@ -332,8 +332,8 @@
         "profileHandle": "@alaaziadn"
       },
       "fileName": "tailoring_shirt_pattern.svg",
-      "fileSizeBytes": 1392,
-      "fileSha256": "6c0cf0580e605636362846479a252f684a4d770cc6ffe54525ad507b5d9c4d70",
+      "fileSizeBytes": 2516,
+      "fileSha256": "c771c48f5546afa41788b39b82165eada0d54282700c4a356bae0c285d563610",
       "filePath": "https://raw.githubusercontent.com/alaaziadn/fulk-open-starter-packs/main/trades/tailoring_shirt_pattern.svg"
     },
     {
@@ -349,7 +349,7 @@
         "نقطة التعادل",
         "ريادة أعمال"
       ],
-      "versionTag": "v1.0",
+      "versionTag": "v1.1",
       "licenseScope": "commercialAndPersonal",
       "creator": {
         "creatorId": "pack_fulk_biz",
@@ -359,8 +359,8 @@
         "profileHandle": "@alaaziadn"
       },
       "fileName": "feasibility_cashflow_calc.html",
-      "fileSizeBytes": 3227,
-      "fileSha256": "61e790ab1afc64a2bf53ad010f90d025af58a99f7824a574bd3f0bb04664c277",
+      "fileSizeBytes": 7380,
+      "fileSha256": "d3bc861d5fc6f2bac9b85b2c118aef073681e05c4088738d73a97ec93ce6b78a",
       "filePath": "https://raw.githubusercontent.com/alaaziadn/fulk-open-starter-packs/main/business_accounting/feasibility_cashflow_calc.html"
     },
     {
@@ -403,7 +403,7 @@
         "حساب تكاليف",
         "جودة"
       ],
-      "versionTag": "v1.0",
+      "versionTag": "v1.1",
       "licenseScope": "commercialAndPersonal",
       "creator": {
         "creatorId": "pack_fulk_food",
@@ -413,8 +413,8 @@
         "profileHandle": "@alaaziadn"
       },
       "fileName": "food_manufacturing_batch_calc.html",
-      "fileSizeBytes": 3076,
-      "fileSha256": "879b3036f9d16e0ee7b5857f4b3d24f1a6ceb0122efdc7abd6518faae56e01f7",
+      "fileSizeBytes": 5908,
+      "fileSha256": "ff81695583ecc297fcaf013068f683e11c08a9e39c742f3121132968805e90c3",
       "filePath": "https://raw.githubusercontent.com/alaaziadn/fulk-open-starter-packs/main/engineering_agriculture/food_manufacturing_batch_calc.html"
     },
     {
@@ -430,7 +430,7 @@
         "اختبار تفاعلي",
         "HTML5"
       ],
-      "versionTag": "v1.0",
+      "versionTag": "v1.1",
       "licenseScope": "commercialAndPersonal",
       "creator": {
         "creatorId": "pack_fulk_edu",
@@ -440,8 +440,8 @@
         "profileHandle": "@alaaziadn"
       },
       "fileName": "stem_interactive_quiz_template.html",
-      "fileSizeBytes": 2322,
-      "fileSha256": "11adfb6c33e1eb6d00ca070f2ea0d6911024dabc30697e4c3c6ffe11714be63b",
+      "fileSizeBytes": 5817,
+      "fileSha256": "1f63ac93ed927475a85787e644e25c0339a488080bc2d15f31d2088bff873ed0",
       "filePath": "https://raw.githubusercontent.com/alaaziadn/fulk-open-starter-packs/main/education_health/stem_interactive_quiz_template.html"
     },
     {

@@ -3,42 +3,100 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>قالب اختبار تفاعلي STEM للمعلمين — فُلك</title>
+  <title>منصة الاختبارات التفاعلية STEM — فُلك v1.1</title>
   <style>
-    body { font-family: system-ui, "Cairo", sans-serif; margin: 0; padding: 20px; background: #0f172a; color: #f8fafc; }
-    .quiz { max-width: 680px; margin: auto; background: #1e293b; border-radius: 16px; padding: 20px; }
-    .q { margin-bottom: 16px; padding: 12px; border-radius: 12px; background: #0f172a; }
-    label { display: block; margin-top: 6px; cursor: pointer; }
-    button { width: 100%; padding: 12px; border: none; border-radius: 10px; background: #00bfa5; color: #042f2e; font-weight: 800; cursor: pointer; }
+    * { box-sizing:border-box; }
+    body { font-family:system-ui,"Cairo",sans-serif; margin:0; padding:18px; background:#0b1120; color:#f8fafc; }
+    .wrap { max-width:760px; margin:auto; display:grid; gap:14px; }
+    .card { background:#131c31; border:1px solid #253352; border-radius:16px; padding:18px; }
+    .bar { height:8px; background:#1e293b; border-radius:99px; overflow:hidden; margin:10px 0; }
+    .bar > div { height:100%; background:#00bfa5; transition:width .25s; }
+    .q { padding:12px; border-radius:12px; background:#0b1120; margin-bottom:10px; border:1px solid #253352; }
+    label { display:block; margin-top:6px; cursor:pointer; }
+    .exp { display:none; margin-top:8px; padding:8px; border-radius:8px; background:rgba(0,191,165,.12); font-size:.84rem; color:#5eead4; }
+    button { padding:10px 16px; border:none; border-radius:10px; background:#00bfa5; color:#042f2e; font-weight:800; cursor:pointer; }
+    .btn-s { background:#1e293b; color:#fff; border:1px solid #334155; }
+    input { width:100%; padding:8px; margin-top:6px; border-radius:8px; border:1px solid #334155; background:#0b1120; color:#fff; }
   </style>
 </head>
 <body>
-  <div class="quiz">
-    <h1 style="margin-top:0;">اختبار تفاعلي أوفلاين (قابل للتخصيص للمعلمين)</h1>
-    <div id="questions"></div>
-    <button onclick="grade()">تصحيح الاختبار فوراً</button>
-    <p id="score" style="font-weight:bold;font-size:1.1rem;"></p>
+  <div class="wrap">
+    <section class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <h1 style="margin:0;font-size:1.25rem;">منصة الاختبارات التفاعلية STEM (v1.1)</h1>
+        <span id="timer" style="font-weight:bold;color:#38bdf8;">05:00</span>
+      </div>
+      <div class="bar"><div id="prog" style="width:0%"></div></div>
+      <div id="questions"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button onclick="grade()">تصحيح وعرض الشرح العلمي</button>
+        <button class="btn-s" onclick="exportQuestions()">تصدير الأسئلة JSON</button>
+      </div>
+      <p id="score" style="font-weight:bold;font-size:1.1rem;margin-bottom:0;"></p>
+    </section>
+
+    <section class="card">
+      <h2 style="margin:0 0 8px;font-size:1rem;">وضع المعلم: أضف سؤالاً جديداً</h2>
+      <input id="nq" placeholder="نص السؤال" />
+      <input id="no" placeholder="الخيارات مفصولة بفاصلة (مثال: أ، ب، ج)" />
+      <input id="na" type="number" placeholder="رقم الإجابة الصحيحة (يبدأ من 1)" />
+      <input id="ne" placeholder="الشرح العلمي للإجابة" />
+      <button class="btn-s" style="margin-top:10px;" onclick="addQ()">+ إضافة للاختبار</button>
+    </section>
   </div>
   <script>
     const ITEMS = [
-      { q: '1. ما وحدة قياس القدرة الكهربائية؟', opts: ['الأمبير', 'الواط', 'الأوم'], ans: 1 },
-      { q: '2. أي غاز يمثّل النسبة الأكبر من الغلاف الجوي؟', opts: ['النيتروجين', 'الأكسجين', 'ثاني أكسيد الكربون'], ans: 0 },
-      { q: '3. عند مضاعفة الجهد مع ثبات المقاومة، فإن التيار:', opts: ['يقل للنصف', 'يتضاعف', 'يبقى ثابتاً'], ans: 1 },
+      { q: '1. ما وحدة قياس القدرة الكهربائية؟', opts: ['الأمبير', 'الواط', 'الأوم'], ans: 1, exp: 'القدرة الكهربائية تُقاس بالواط (P = V × I).' },
+      { q: '2. أي غاز يمثّل النسبة الأكبر من الغلاف الجوي؟', opts: ['النيتروجين', 'الأكسجين', 'ثاني أكسيد الكربون'], ans: 0, exp: 'يشكل النيتروجين نحو 78% من الغلاف الجوي.' },
+      { q: '3. عند مضاعفة الجهد مع ثبات المقاومة، فإن التيار:', opts: ['يقل للنصف', 'يتضاعف', 'يبقى ثابتاً'], ans: 1, exp: 'بحسب قانون أوم (I = V / R)، يتناسب التيار طردياً مع الجهد.' },
     ];
-    document.getElementById('questions').innerHTML = ITEMS.map((item, idx) => `
-      <div class="q">
-        <strong>${item.q}</strong>
-        ${item.opts.map((opt, oi) => `<label><input type="radio" name="q${idx}" value="${oi}" /> ${opt}</label>`).join('')}
-      </div>
-    `).join('');
+    let sec = 300;
+    setInterval(() => {
+      if (sec > 0) sec--;
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      document.getElementById('timer').textContent = `${m}:${s}`;
+    }, 1000);
+
+    function render() {
+      document.getElementById('questions').innerHTML = ITEMS.map((item, idx) => `
+        <div class="q">
+          <strong>${item.q}</strong>
+          ${item.opts.map((opt, oi) => `<label><input type="radio" name="q${idx}" value="${oi}" onchange="updateProg()" /> ${opt}</label>`).join('')}
+          <div class="exp" id="exp${idx}">💡 ${item.exp}</div>
+        </div>
+      `).join('');
+      updateProg();
+    }
+    function updateProg() {
+      const answered = ITEMS.filter((_, i) => document.querySelector(`input[name="q${i}"]:checked`)).length;
+      document.getElementById('prog').style.width = `${(answered / ITEMS.length) * 100}%`;
+    }
     function grade() {
       let ok = 0;
       ITEMS.forEach((item, idx) => {
         const sel = document.querySelector(`input[name="q${idx}"]:checked`);
         if (sel && +sel.value === item.ans) ok++;
+        document.getElementById(`exp${idx}`).style.display = 'block';
       });
-      document.getElementById('score').textContent = `النتيجة: ${ok} من ${ITEMS.length}`;
+      document.getElementById('score').textContent = `النتيجة النهائية: ${ok} من ${ITEMS.length} (${Math.round((ok/ITEMS.length)*100)}%)`;
     }
+    function addQ() {
+      const q = document.getElementById('nq').value.trim();
+      const opts = document.getElementById('no').value.split(/[,،]/).map(s => s.trim()).filter(Boolean);
+      const ans = (+document.getElementById('na').value || 1) - 1;
+      const exp = document.getElementById('ne').value.trim() || 'إجابة قياسية';
+      if (!q || opts.length < 2) return;
+      ITEMS.push({ q: `${ITEMS.length + 1}. ${q}`, opts, ans, exp });
+      render();
+    }
+    function exportQuestions() {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(ITEMS, null, 2)], { type: 'application/json' }));
+      a.download = 'stem_quiz.json';
+      a.click();
+    }
+    render();
   </script>
 </body>
 </html>

@@ -1,20 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 520" width="820" height="520">
-  <rect width="820" height="520" fill="#f8fafc"/>
-  <text x="780" y="38" text-anchor="end" font-family="sans-serif" font-size="20" font-weight="bold" fill="#0f172a">مخطط تأسيس سباكة حمام قياسي (مياه بارد/ساخن + صرف) — فُلك</text>
-  <rect x="60" y="70" width="700" height="390" fill="#ffffff" stroke="#334155" stroke-width="4"/>
-  <!-- خط المياه الباردة -->
-  <line x1="80" y1="120" x2="720" y2="120" stroke="#0284c7" stroke-width="5"/>
-  <!-- خط المياه الساخنة -->
-  <line x1="80" y1="150" x2="540" y2="150" stroke="#dc2626" stroke-width="5"/>
-  <!-- خط الصرف 4 بوصة -->
-  <line x1="80" y1="410" x2="720" y2="410" stroke="#475569" stroke-width="10"/>
-  <text x="720" y="110" text-anchor="end" font-family="sans-serif" font-size="13" fill="#0284c7">خط بارد PPR 25 مم (ارتفاع 60 سم)</text>
-  <text x="540" y="142" text-anchor="end" font-family="sans-serif" font-size="13" fill="#dc2626">خط ساخن PPR 25 مم (ارتفاع 70 سم)</text>
-  <text x="720" y="395" text-anchor="end" font-family="sans-serif" font-size="13" fill="#334155">خط صرف رئيسي PVC 110 مم (ميول 2%)</text>
-  <rect x="130" y="210" width="140" height="120" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
-  <text x="200" y="275" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#0c4a6e">حوض الغسيل</text>
-  <rect x="340" y="210" width="140" height="120" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
-  <text x="410" y="275" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#78350f">كرسي الحمام</text>
-  <rect x="550" y="210" width="150" height="120" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
-  <text x="625" y="275" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#14532d">كابينة الدش + البلاعة</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 580" width="880" height="580">
+  <defs>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#e2e8f0" stroke-width="0.7"/>
+    </pattern>
+  </defs>
+  <rect width="880" height="580" fill="#f8fafc"/>
+  <rect x="40" y="65" width="800" height="430" fill="url(#grid)" stroke="#1e293b" stroke-width="3"/>
+  <text x="840" y="40" text-anchor="end" font-family="sans-serif" font-size="21" font-weight="bold" fill="#0f172a">مخطط تأسيس سباكة حمام قياسي v1.1 (شبكة PPR + صرف PVC + قائمة خامات)</text>
+
+  <!-- خطوط المياه والصرف -->
+  <line x1="65" y1="125" x2="810" y2="125" stroke="#0284c7" stroke-width="6"/>
+  <line x1="65" y1="160" x2="590" y2="160" stroke="#dc2626" stroke-width="6"/>
+  <line x1="65" y1="440" x2="810" y2="440" stroke="#475569" stroke-width="12"/>
+
+  <text x="805" y="114" text-anchor="end" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0284c7">تغذية بارد PPR 25 مم (ارتفاع 60 سم | اختبار ضغط 10 بار)</text>
+  <text x="585" y="149" text-anchor="end" font-family="sans-serif" font-size="13" font-weight="bold" fill="#dc2626">تغذية ساخن PPR 25 مم (ارتفاع 70 سم | عازل حراري)</text>
+  <text x="805" y="424" text-anchor="end" font-family="sans-serif" font-size="13" font-weight="bold" fill="#334155">صرف رئيسي PVC 110 مم (ميول 2 سم/متر | اختبار غمر 24 ساعة)</text>
+
+  <!-- الأجهزة الصحية -->
+  <rect x="100" y="210" width="170" height="150" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>
+  <text x="185" y="280" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="bold" fill="#0c4a6e">حوض الغسيل</text>
+  <text x="185" y="305" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#0369a1">صرف 50 مم • محبس زاوية ×2</text>
+
+  <rect x="350" y="210" width="170" height="150" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+  <text x="435" y="280" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="bold" fill="#78350f">كرسي الحمام</text>
+  <text x="435" y="305" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#b45309">صرف 110 مم • تغذية بارد + شطاف</text>
+
+  <rect x="600" y="210" width="200" height="150" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+  <text x="700" y="280" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="bold" fill="#14532d">كابينة الدش + البلاعة</text>
+  <text x="700" y="305" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#15803d">خلاط دفن 110 سم • بلاعة مانع روائح</text>
+
+  <!-- قائمة الخامات BOM -->
+  <rect x="40" y="510" width="800" height="52" rx="8" fill="#0f172a"/>
+  <text x="820" y="542" text-anchor="end" font-family="sans-serif" font-size="13" fill="#f8fafc">الخامات القياسية: 12م ماسورة PPR 25مم • 6م ماسورة PVC 110مم • 4م PVC 50مم • 2 محبس دفن رئيسي • بلاعة ستانلس</text>
 </svg>

@@ -3,48 +3,101 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>حاسبة نسب الخلط وتكلفة الدفعة (الصناعات الغذائية والمنظفات)</title>
+  <title>استوديو التركيبات وحساب التكلفة (الغذائية والمنظفات) — فُلك v1.1</title>
   <style>
-    body { font-family: system-ui, "Cairo", sans-serif; margin: 0; padding: 20px; background: #141821; color: #f8fafc; }
-    .box { max-width: 640px; margin: auto; background: #1e2433; border-radius: 16px; padding: 20px; border: 1px solid #334155; }
-    input { width: 100%; padding: 10px; margin-top: 6px; border-radius: 10px; border: 1px solid #475569; background: #0f172a; color: #fff; box-sizing: border-box; }
-    button { margin-top: 14px; width: 100%; padding: 12px; border: none; border-radius: 10px; background: #ff8f00; color: #141821; font-weight: 800; cursor: pointer; }
-    .res { margin-top: 14px; padding: 14px; border-radius: 12px; background: rgba(255, 143, 0, 0.14); border: 1px solid rgba(255, 143, 0, 0.4); }
+    * { box-sizing:border-box; }
+    body { font-family:system-ui,"Cairo",sans-serif; margin:0; padding:18px; background:#111827; color:#f8fafc; }
+    .wrap { max-width:860px; margin:auto; display:grid; gap:14px; }
+    .card { background:#1f2937; border:1px solid #374151; border-radius:16px; padding:16px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:10px; }
+    input { width:100%; padding:8px; margin-top:4px; border-radius:8px; border:1px solid #4b5563; background:#111827; color:#fff; }
+    button { padding:9px 14px; border:none; border-radius:8px; background:#f59e0b; color:#111827; font-weight:800; cursor:pointer; }
+    table { width:100%; border-collapse:collapse; font-size:.86rem; margin-top:10px; }
+    th,td { padding:8px; text-align:right; border-bottom:1px solid #374151; }
   </style>
 </head>
 <body>
-  <div class="box">
-    <h1 style="margin-top:0;">حاسبة تشغيل الدفعة الإنتاجية (Batch Calculator)</h1>
-    <label>وزن الدفعة المطلوبة (كجم): <input id="batchKg" type="number" value="100" /></label>
-    <label>نسبة المادة الفعالة (%): <input id="activePct" type="number" value="14" /></label>
-    <label>نسبة المادة الحافظة / المثبت (%): <input id="presPct" type="number" value="0.5" step="0.1" /></label>
-    <label>تكلفة الخامات الإجمالية للدفعة: <input id="rawCost" type="number" value="2400" /></label>
-    <label>وزن العبوة الواحدة (جم): <input id="packG" type="number" value="500" /></label>
-    <button onclick="calcBatch()">احسب مقادير الدفعة</button>
-    <div id="out" class="res"></div>
+  <div class="wrap">
+    <section class="card">
+      <h1 style="margin:0 0 6px;font-size:1.3rem;">استوديو تركيبات التصنيع الغذائي والمنظفات (v1.1)</h1>
+      <div class="grid">
+        <label>وزن الدفعة (كجم) <input id="batchKg" type="number" value="100" oninput="render()" /></label>
+        <label>وزن العبوة (جم) <input id="packG" type="number" value="500" oninput="render()" /></label>
+        <label>تكلفة التغليف للعبوة <input id="packCost" type="number" value="4.5" step="0.5" oninput="render()" /></label>
+        <label>هامش الربح المستهدف (%) <input id="marginPct" type="number" value="35" oninput="render()" /></label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 style="margin:0 0 8px;font-size:1rem;">مكونات التركيبة (يجب أن يساوي المجموع 100%)</h2>
+      <div class="grid">
+        <input id="ingName" placeholder="اسم المادة (مثال: عطر / مثبت)" />
+        <input id="ingPct" type="number" placeholder="النسبة %" step="0.1" />
+        <input id="ingPrice" type="number" placeholder="سعر الكجم" />
+        <button onclick="addIng()">+ إضافة مكوّن</button>
+      </div>
+      <table>
+        <thead><tr><th>المكوّن</th><th>النسبة %</th><th>الوزن بالدفعة</th><th>سعر الكجم</th><th>التكلفة</th><th></th></tr></thead>
+        <tbody id="ingBody"></tbody>
+      </table>
+      <p id="summary" style="margin-top:12px;line-height:1.8;"></p>
+      <button onclick="exportFormula()">تصدير بطاقة التشغيل CSV</button>
+    </section>
   </div>
   <script>
-    function calcBatch() {
-      const kg = +document.getElementById('batchKg').value || 0;
-      const aPct = +document.getElementById('activePct').value || 0;
-      const pPct = +document.getElementById('presPct').value || 0;
-      const cost = +document.getElementById('rawCost').value || 0;
+    const formula = [
+      { name: 'ماء مقطر / مذيب أساسي', pct: 80, price: 1.5 },
+      { name: 'مادة فعالة رئيسية', pct: 14, price: 95 },
+      { name: 'مكثف ومثبت قوام', pct: 5.5, price: 60 },
+      { name: 'مادة حافظة غذائية/آمنة', pct: 0.5, price: 220 },
+    ];
+    function addIng() {
+      const name = document.getElementById('ingName').value.trim();
+      const pct = +document.getElementById('ingPct').value || 0;
+      const price = +document.getElementById('ingPrice').value || 0;
+      if (!name || pct <= 0) return;
+      formula.push({ name, pct, price });
+      document.getElementById('ingName').value = '';
+      document.getElementById('ingPct').value = '';
+      document.getElementById('ingPrice').value = '';
+      render();
+    }
+    function delIng(i) { formula.splice(i, 1); render(); }
+    function render() {
+      const kg = +document.getElementById('batchKg').value || 100;
       const packG = +document.getElementById('packG').value || 500;
+      const packCost = +document.getElementById('packCost').value || 0;
+      const margin = (+document.getElementById('marginPct').value || 0) / 100;
 
-      const activeKg = (kg * aPct / 100).toFixed(2);
-      const presG = Math.round(kg * 1000 * pPct / 100);
-      const waterKg = (kg - (kg * (aPct + pPct) / 100)).toFixed(2);
-      const packsCount = Math.floor((kg * 1000) / packG);
-      const unitCost = packsCount > 0 ? (cost / packsCount).toFixed(2) : 0;
+      let totalPct = 0, rawTotal = 0;
+      document.getElementById('ingBody').innerHTML = formula.map((f, i) => {
+        const w = (kg * f.pct) / 100;
+        const c = w * f.price;
+        totalPct += f.pct;
+        rawTotal += c;
+        return `<tr><td>${f.name}</td><td>${f.pct}%</td><td>${w.toFixed(2)} كجم</td><td>${f.price}</td><td>${c.toFixed(1)}</td>
+        <td><button style="background:#ef4444;color:#fff;padding:4px 8px;" onclick="delIng(${i})">حذف</button></td></tr>`;
+      }).join('');
 
-      document.getElementById('out').innerHTML = `
-        • وزن المادة الفعالة: <b>${activeKg} كجم</b><br/>
-        • وزن المثبت / المادة الحافظة: <b>${presG} جم</b><br/>
-        • وزن المذيب / الماء المقطر: <b>${waterKg} كجم</b><br/>
-        • عدد العبوات الناتجة: <b>${packsCount} عبوة</b> (تكلفة العبوة: <b>${unitCost}</b>)
+      const packs = Math.floor((kg * 1000) / packG);
+      const unitTotal = packs > 0 ? (rawTotal / packs) + packCost : 0;
+      const sellPrice = unitTotal * (1 + margin);
+      const ok = Math.abs(totalPct - 100) < 0.01;
+      document.getElementById('summary').innerHTML = `
+        • مجموع النسب: <b style="color:${ok?'#10b981':'#ef4444'}">${totalPct.toFixed(2)}%</b> ${ok ? '✓ متوازن' : '⚠ يجب تعديل النسب لتساوي 100%'}<br/>
+        • تكلفة الخامات الكلية: <b>${rawTotal.toFixed(1)}</b> • عدد العبوات: <b>${packs} عبوة</b><br/>
+        • التكلفة الفعلية للعبوة (شامل التغليف): <b>${unitTotal.toFixed(2)}</b> • سعر البيع المقترح: <b style="color:#10b981">${sellPrice.toFixed(2)}</b>
       `;
     }
-    calcBatch();
+    function exportFormula() {
+      const kg = +document.getElementById('batchKg').value || 100;
+      const csv = ['المكون,النسبة%,الوزن_كجم,سعر_الكجم', ...formula.map(f => `${f.name},${f.pct},${((kg*f.pct)/100).toFixed(2)},${f.price}`)].join('\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+      a.download = 'batch_formula.csv';
+      a.click();
+    }
+    render();
   </script>
 </body>
 </html>
