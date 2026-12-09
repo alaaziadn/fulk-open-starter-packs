@@ -1,0 +1,260 @@
+{
+  "schemaVersion": 1,
+  "repository": "https://github.com/alaaziadn/fulk-open-starter-packs",
+  "packs": [
+    {
+      "id": "pack_fe_dashboard_v1_1",
+      "title": "مشروع فرونت إند: لوحة تحكم متجر إلكتروني RTL (PWA + Dark Mode)",
+      "description": "مشروع واجهات أمامية متكامل بـ HTML5 وCSS3 وJavaScript مع رسوم بيانية Canvas وتصدير CSV وService Worker للعمل أوفلاين.",
+      "type": "professionalWork",
+      "categoryScope": "profession",
+      "fieldName": "تطوير الواجهات الأمامية Front-End",
+      "skills": [
+        "Front-End",
+        "فرونت إند",
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "PWA",
+        "RTL"
+      ],
+      "versionTag": "v1.1",
+      "licenseScope": "commercialAndPersonal",
+      "creator": {
+        "creatorId": "pack_fulk_fe_team",
+        "creatorName": "فريق فُلك المفتوح (بناء على م. زياد وليلى)",
+        "creatorTitle": "مطوّرو واجهات أمامية Front-End",
+        "contactInfo": "https://github.com/alaaziadn/fulk-open-starter-packs",
+        "profileHandle": "@alaaziadn"
+      },
+      "structuredDetails": {
+        "التحدي": "توفير لوحة تحكم عربية متكاملة تعمل أوفلاين بدون مكتبات ثقيلة",
+        "الحل": "CSS Grid + Canvas Charts + Service Worker + LocalStorage",
+        "الأدوات المستخدمة": "HTML5, CSS3, Vanilla JS, PWA"
+      },
+      "fileName": "rtl_store_dashboard_v1_1.zip",
+      "fileSizeBytes": 4434,
+      "fileSha256": "86f7d385e05e1223698d69465e0a05803b8cdd537b5c3762b8200ae9518798c7",
+      "filePath": "https://raw.githubusercontent.com/alaaziadn/fulk-open-starter-packs/main/frontend/rtl_store_dashboard_v1_1.zip"
+    },
+    {
+      "id": "pack_fe_design_system_v1",
+      "title": "نظام التصميم العربي الموحد (RTL UI Design System)",
+      "description": "حزمة CSS Tokens ومكونات واجهات عربية قياسية تدعم الوضع الداكن والاتجاه RTL وجاهزة للتطوير.",
+      "type": "professionalWork",
+      "categoryScope": "profession",
+      "fieldName": "تصميم واجهات وتجربة المستخدم (UI/UX)",
+      "skills": [
+        "UI/UX",
+        "Front-End",
+        "CSS3",
+        "Design System",
+        "RTL"
+      ],
+      "versionTag": "v1.0",
+      "licenseScope": "commercialAndPersonal",
+      "creator": {
+        "creatorId": "pack_fulk_ui_team",
+        "creatorName": "استوديو فُلك للتصميم المفتوح",
+        "creatorTitle": "مصممو واجهات UI/UX",
+        "contactInfo": "https://github.com/alaaziadn/fulk-open-starter-packs",
+        "profileHandle": "@alaaziadn"
+      },
+      "structuredDetails": {
+        "التحدي": "توحيد متغيرات الألوان والبطاقات والأزرار العربية",
+        "الحل": "ملف tokens.css قياسي مع ثيم داكن وفاتح",
+        "الأدوات المستخدمة": "CSS Custom Properties, HTML5"
+      },
+      "fileName": "arabic_ui_design_system_v1.zip",
+      "fileSizeBytes": 1569,
+      "fileSha256": "870937aacb2b1995e11c21cadb0b812dd991dc2cc018e7aa48dcfe302e7a0d55",
+      "filePath": "https://raw.githubusercontent.com/alaaziadn/fulk-open-starter-packs/main/frontend/arabic_ui_design_system_v1.zip"
+    },
+    {
+      "id": "pack_py_csv_analyzer_v1",
+      "title": "أداة Python: محلل بيانات CSV أوفلاين ومولّد تقارير Markdown",
+      "description": "سكريبت بايثون قياسي بدون اعتماديات خارجية لتحليل ملفات البيانات وحساب الإحصائيات وتصدير تقارير JSON وMarkdown.",
+      "type": "professionalWork",
+      "categoryScope": "profession",
+      "fieldName": "برمجة بايثون وتحليل البيانات",
+      "skills": [
+        "Python",
+        "Data Analysis",
+        "CSV",
+        "Automation"
+      ],
+      "versionTag": "v1.0",
+      "licenseScope": "commercialAndPersonal",
+      "creator": {
+        "creatorId": "pack_fulk_py_team",
+        "creatorName": "مجتمع فُلك للبايثون",
+        "creatorTitle": "مهندسو بيانات وأتمتة",
+        "contactInfo": "https://github.com/alaaziadn/fulk-open-starter-packs",
+        "profileHandle": "@alaaziadn"
+      },
+      "fileName": "arabic_csv_pdf_analyzer.py",
+      "fileSizeBytes": 2244,
+      "fileSha256": "f8dfff1201dded63a9fba48fd9db3fd26fcb8ef4b8da2cd9e4e64e001a970f34",
+      "filePath": "https://raw.githubusercontent.com/alaaziadn/fulk-open-starter-packs/main/python_ai/arabic_csv_pdf_analyzer.py"
+    },
+    {
+      "id": "pack_eng_solar_calc_v1",
+      "title": "حاسبة هندسية تفاعلية: تحجيم الطاقة الشمسية والبطاريات LiFePO4",
+      "description": "أداة ويب أوفلاين متكاملة لحساب قدرة الألواح الشمسية وسعة البطاريات والإنفرتر باللغة العربية.",
+      "type": "professionalWork",
+      "categoryScope": "profession",
+      "fieldName": "هندسة الكهرباء والطاقة المتجددة",
+      "skills": [
+        "طاقة شمسية",
+        "هندسة الكهرباء",
+        "Solar PV",
+        "LiFePO4"
+      ],
+      "versionTag": "v1.0",
+      "licenseScope": "commercialAndPersonal",
+      "creator": {
+        "creatorId": "pack_fulk_eng_team",
+        "creatorName": "فريق الهندسة التطبيقية — فُلك",
+        "creatorTitle": "مهندسو طاقة متجددة وكهرباء",
+        "contactInfo": "https://github.com/alaaziadn/fulk-open-starter-packs",
+        "profileHandle": "@alaaziadn"
+      },
+      "fileName": "solar_sizing_calculator.html",
+      "fileSizeBytes": 3148,
+      "fileSha256": "2c34eaece9e25e131bf5880ff4f01617d790edf4a7d7c01fd5f63edeb4cc0887",
+      "filePath": "https://raw.githubusercontent.com/alaaziadn/fulk-open-starter-packs/main/engineering_agriculture/solar_sizing_calculator.html"
+    },
+    {
+      "id": "pack_agri_hydroponic_v1",
+      "title": "مخطط وحدة زراعة مائية (NFT Hydroponics) + جدول المحاليل",
+      "description": "دليل هندسي وزراعي لبناء وحدة زراعة مائية منزلية بقدرة 36 شتلة مع قياسات EC وpH الأسبوعية.",
+      "type": "bookOrArticle",
+      "categoryScope": "profession",
+      "fieldName": "الزراعة المائية والحديثة",
+      "skills": [
+        "زراعة مائية",
+        "NFT",
+        "EC",
+        "pH"
+      ],
+      "versionTag": "v1.0",
+      "licenseScope": "commercialAndPersonal",
+      "creator": {
+        "creatorId": "pack_fulk_agri_team",
+        "creatorName": "فريق الزراعة الذكية — فُلك",
+        "creatorTitle": "مهندسو زراعة مائية",
+        "contactInfo": "https://github.com/alaaziadn/fulk-open-starter-packs",
+        "profileHandle": "@alaaziadn"
+      },
+      "fileName": "hydroponic_unit_guide.md",
+      "fileSizeBytes": 608,
+      "fileSha256": "24565c6e99901162364f76509d0ecd24c0ece87511d0d7a48a61926746cfe50b",
+      "filePath": "https://raw.githubusercontent.com/alaaziadn/fulk-open-starter-packs/main/engineering_agriculture/hydroponic_unit_guide.md"
+    },
+    {
+      "id": "pack_exp_solar_desal_v1",
+      "title": "تجربة معملية موثّقة: تحلية المياه بالطاقة الشمسية (مع بيانات القياس)",
+      "description": "بروتوكول تجربة علمية كامل مع نتائج قياس الملوحة والحرارة والإنتاجية الساعية.",
+      "type": "scientificExperiment",
+      "categoryScope": "profession",
+      "fieldName": "الفيزياء التطبيقية والعلوم",
+      "skills": [
+        "تحلية المياه",
+        "فيزياء",
+        "تجارب علمية",
+        "CSV"
+      ],
+      "versionTag": "v1.0",
+      "licenseScope": "commercialAndPersonal",
+      "creator": {
+        "creatorId": "pack_fulk_sci_team",
+        "creatorName": "مختبر فُلك المفتوح",
+        "creatorTitle": "باحثو فيزياء وعلوم تطبيقية",
+        "contactInfo": "https://github.com/alaaziadn/fulk-open-starter-packs",
+        "profileHandle": "@alaaziadn"
+      },
+      "fileName": "solar_desalination_experiment.md",
+      "fileSizeBytes": 984,
+      "fileSha256": "e48a041562978e4ecc5c590abdc997aa15976c6bda4b55f9d98077402c94a5ca",
+      "filePath": "https://raw.githubusercontent.com/alaaziadn/fulk-open-starter-packs/main/experiments/solar_desalination_experiment.md"
+    },
+    {
+      "id": "pack_hobby_calligraphy_svg_v1",
+      "title": "كراسة شبكة الخط العربي المتجهة SVG (الرقعة والنسخ)",
+      "description": "ملف SVG عالي الدقة لخطوط الارتكاز والمسافات لتدريب الخطاطين والطباعة.",
+      "type": "professionalWork",
+      "categoryScope": "hobby",
+      "fieldName": "الخط العربي والرسم",
+      "skills": [
+        "الخط العربي",
+        "SVG",
+        "خط الرقعة",
+        "خط النسخ"
+      ],
+      "versionTag": "v1.0",
+      "licenseScope": "commercialAndPersonal",
+      "creator": {
+        "creatorId": "pack_fulk_art_team",
+        "creatorName": "دار الخط العربي المفتوحة — فُلك",
+        "creatorTitle": "خطاطون ومصممو فيكتور",
+        "contactInfo": "https://github.com/alaaziadn/fulk-open-starter-packs",
+        "profileHandle": "@alaaziadn"
+      },
+      "fileName": "arabic_calligraphy_grid.svg",
+      "fileSizeBytes": 1190,
+      "fileSha256": "a95a7871c88a2b76daed09dcb6063d0e93fa630e5d1ccc005035a88c5da72e48",
+      "filePath": "https://raw.githubusercontent.com/alaaziadn/fulk-open-starter-packs/main/hobbies/arabic_calligraphy_grid.svg"
+    },
+    {
+      "id": "pack_hobby_chess_pgn_v1",
+      "title": "حزمة افتتاحيات الشطرنج المشروحة بالعربية (PGN)",
+      "description": "ملف PGN قياسي يضم افتتاحية روي لوبيز والدفاع الصقلي مع شروحات تكتيكية عربية.",
+      "type": "bookOrArticle",
+      "categoryScope": "hobby",
+      "fieldName": "الشطرنج",
+      "skills": [
+        "الشطرنج",
+        "PGN",
+        "تكتيك"
+      ],
+      "versionTag": "v1.0",
+      "licenseScope": "commercialAndPersonal",
+      "creator": {
+        "creatorId": "pack_fulk_chess_team",
+        "creatorName": "نادي الشطرنج المفتوح — فُلك",
+        "creatorTitle": "مدربو ولاعبو شطرنج",
+        "contactInfo": "https://github.com/alaaziadn/fulk-open-starter-packs",
+        "profileHandle": "@alaaziadn"
+      },
+      "fileName": "chess_openings_annotated.pgn",
+      "fileSizeBytes": 707,
+      "fileSha256": "3b1b164df1076d89fcccc15ff7bbd52f0b6ba28f59fe0b4795d12820e0785c75",
+      "filePath": "https://raw.githubusercontent.com/alaaziadn/fulk-open-starter-packs/main/hobbies/chess_openings_annotated.pgn"
+    },
+    {
+      "id": "pack_3d_khronos_helmet_v1",
+      "title": "مجسم 3D قياسي PBR: خوذة مستقبلية عالية التفاصيل (Khronos glTF)",
+      "description": "نموذج 3D مفتوح المصدر بصيغة GLB من مكتبة KhronosGroup القياسية لاختبار الإضاءة والواقع المعزز والتعديل في Blender.",
+      "type": "model3d",
+      "categoryScope": "profession",
+      "fieldName": "النمذجة ثلاثية الأبعاد وBlender",
+      "skills": [
+        "Blender",
+        "3D",
+        "GLB",
+        "PBR"
+      ],
+      "versionTag": "v1.0",
+      "licenseScope": "commercialAndPersonal",
+      "creator": {
+        "creatorId": "khronos_gltf_samples",
+        "creatorName": "KhronosGroup (theblueturtle_)",
+        "creatorTitle": "نموذج 3D مفتوح المصدر (CC-BY 4.0)",
+        "contactInfo": "https://github.com/KhronosGroup/glTF-Sample-Assets",
+        "profileHandle": "@KhronosGroup"
+      },
+      "fileName": "DamagedHelmet.glb",
+      "filePath": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/DamagedHelmet/glTF-Binary/DamagedHelmet.glb"
+    }
+  ]
+}

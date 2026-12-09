@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة تحكم المتجر العربي — Fulk Starter v1.1</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="logo">فُلك</span>
+        <span class="badge">v1.1 PWA</span>
+      </div>
+      <nav>
+        <a href="#overview" class="active">نظرة عامة</a>
+        <a href="#orders">الطلبات</a>
+        <a href="#analytics">التحليلات</a>
+      </nav>
+      <button id="themeToggle" class="btn-secondary">تبديل الوضع الداكن</button>
+    </aside>
+
+    <main class="content">
+      <header class="topbar">
+        <div>
+          <h1>لوحة تحكم المتجر الإلكتروني (RTL)</h1>
+          <p class="muted">مشروع فرونت إند أوفلاين متكامل — قابل للتطوير (Fork)</p>
+        </div>
+        <button id="exportInvoiceBtn" class="btn-primary">تصدير ملخص CSV</button>
+      </header>
+
+      <section id="overview" class="kpi-grid">
+        <article class="kpi-card">
+          <span>إجمالي المبيعات</span>
+          <strong id="kpiSales">0</strong>
+        </article>
+        <article class="kpi-card">
+          <span>عدد الطلبات</span>
+          <strong id="kpiOrders">0</strong>
+        </article>
+        <article class="kpi-card">
+          <span>متوسط الفاتورة</span>
+          <strong id="kpiAvg">0</strong>
+        </article>
+      </section>
+
+      <section id="analytics" class="panel">
+        <h2>مبيعات الأسبوع (Canvas Chart)</h2>
+        <canvas id="salesChart" width="760" height="240"></canvas>
+      </section>
+
+      <section id="orders" class="panel">
+        <div class="panel-head">
+          <h2>أحدث الطلبات</h2>
+          <input id="searchOrders" type="search" placeholder="ابحث باسم العميل أو المنتج..." />
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>رقم الطلب</th>
+              <th>العميل</th>
+              <th>المنتج</th>
+              <th>القيمة</th>
+              <th>الحالة</th>
+            </tr>
+          </thead>
+          <tbody id="ordersBody"></tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

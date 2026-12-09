@@ -1,0 +1,15 @@
+[Event "Fulk Chess Starter Pack - Ruy Lopez"]
+[Site "Fulk Offline Academy"]
+[White "افتتاحية روي لوبيز"]
+[Black "الدفاع الكلاسيكي"]
+[Result "*"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 {الضغط على الحصان المدافع عن بيدق الوسط e5} a6 4. Ba4 Nf6 5. O-O Be7 6. Re1 b5 7. Bb3 d6 8. c3 O-O *
+
+[Event "Fulk Chess Starter Pack - Sicilian Defense"]
+[Site "Fulk Offline Academy"]
+[White "الافتتاح الصقلي"]
+[Black "دفاع نجدورف"]
+[Result "*"]
+
+1. e4 c5 {رد غير متماثل للسيطرة على خانة d4} 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 {منع القفزة إلى b5 وتحضير التوسع في جناح الوزير} *

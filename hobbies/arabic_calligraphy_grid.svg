@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <rect width="800" height="500" fill="#fdfaf3"/>
+  <text x="760" y="40" text-anchor="end" font-family="sans-serif" font-size="22" font-weight="bold" fill="#2c221e">كراسة شبكة الخط العربي — خط الرقعة والنسخ (فُلك)</text>
+  <g stroke="#d6c8b4" stroke-width="1">
+    <line x1="40" y1="80" x2="760" y2="80"/>
+    <line x1="40" y1="120" x2="760" y2="120" stroke-dasharray="4 4"/>
+    <line x1="40" y1="160" x2="760" y2="160" stroke="#9e7b56" stroke-width="1.5"/>
+    <line x1="40" y1="200" x2="760" y2="200" stroke-dasharray="4 4"/>
+    <line x1="40" y1="260" x2="760" y2="260"/>
+    <line x1="40" y1="300" x2="760" y2="300" stroke-dasharray="4 4"/>
+    <line x1="40" y1="340" x2="760" y2="340" stroke="#9e7b56" stroke-width="1.5"/>
+    <line x1="40" y1="380" x2="760" y2="380" stroke-dasharray="4 4"/>
+  </g>
+  <text x="760" y="155" text-anchor="end" font-family="serif" font-size="14" fill="#6b523d">خط الارتكاز (1)</text>
+  <text x="760" y="335" text-anchor="end" font-family="serif" font-size="14" fill="#6b523d">خط الارتكاز (2)</text>
+</svg>

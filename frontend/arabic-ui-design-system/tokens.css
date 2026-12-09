@@ -1,0 +1,54 @@
+:root {
+  --fulk-primary: #1e88e5;
+  --fulk-secondary: #6c63ff;
+  --fulk-success: #00bfa5;
+  --fulk-warning: #ff8f00;
+  --fulk-danger: #e53935;
+  --fulk-surface: #ffffff;
+  --fulk-bg: #f5f7fb;
+  --fulk-text: #141821;
+  --fulk-radius-md: 12px;
+  --fulk-radius-lg: 18px;
+}
+
+[data-theme="dark"] {
+  --fulk-surface: #18202c;
+  --fulk-bg: #0f141d;
+  --fulk-text: #f3f6fc;
+}
+
+body {
+  margin: 0;
+  padding: 24px;
+  font-family: system-ui, "Cairo", "Tajawal", sans-serif;
+  background: var(--fulk-bg);
+  color: var(--fulk-text);
+}
+
+.fulk-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.fulk-card {
+  background: var(--fulk-surface);
+  border-radius: var(--fulk-radius-lg);
+  padding: 18px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+.fulk-btn {
+  border: none;
+  border-radius: var(--fulk-radius-md);
+  padding: 10px 18px;
+  font-weight: 700;
+  cursor: pointer;
+  color: #fff;
+  background: var(--fulk-primary);
+}
+.fulk-btn.secondary { background: var(--fulk-secondary); }
+.fulk-btn.success { background: var(--fulk-success); }
+.fulk-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  background: rgba(30, 136, 229, 0.14);
+  color: var(--fulk-primary);
+}

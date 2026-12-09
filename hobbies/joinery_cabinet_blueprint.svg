@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" width="800" height="520">
+  <rect width="800" height="520" fill="#ffffff"/>
+  <text x="760" y="36" text-anchor="end" font-family="sans-serif" font-size="20" font-weight="bold" fill="#1e293b">مخطط خزانة مكتبية بتعشيق خشبي بدون مسامير (120×80×40 سم)</text>
+  <rect x="120" y="70" width="560" height="360" fill="none" stroke="#8b5a2b" stroke-width="6"/>
+  <line x1="120" y1="250" x2="680" y2="250" stroke="#8b5a2b" stroke-width="5"/>
+  <line x1="400" y1="70" x2="400" y2="430" stroke="#8b5a2b" stroke-width="5"/>
+  <text x="400" y="465" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#475569">العرض الكلي: 1200 مم | الارتفاع: 800 مم | العمق: 400 مم | سمك اللوح: 22 مم (زان مجفف)</text>
+</svg>

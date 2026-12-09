@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>حاسبة تحجيم الطاقة الشمسية والبطاريات — فُلك</title>
+  <style>
+    body { font-family: system-ui, "Cairo", sans-serif; margin: 0; padding: 20px; background: #0f172a; color: #f8fafc; }
+    .box { max-width: 680px; margin: auto; background: #1e293b; border-radius: 16px; padding: 20px; border: 1px solid #334155; }
+    label { display: block; margin-top: 12px; font-size: 0.9rem; color: #cbd5e1; }
+    input { width: 100%; padding: 10px; margin-top: 6px; border-radius: 10px; border: 1px solid #475569; background: #0f172a; color: #fff; box-sizing: border-box; }
+    button { margin-top: 16px; width: 100%; padding: 12px; border: none; border-radius: 10px; background: #00bfa5; color: #062823; font-weight: 800; font-size: 1rem; cursor: pointer; }
+    .res { margin-top: 18px; padding: 14px; border-radius: 12px; background: rgba(0, 191, 165, 0.14); border: 1px solid rgba(0, 191, 165, 0.4); }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1 style="margin-top:0;">حاسبة تحجيم منظومة الطاقة الشمسية (أوفلاين)</h1>
+    <label>إجمالي الاستهلاك اليومي (كيلوواط/ساعة kWh):
+      <input id="kwh" type="number" value="8" step="0.5" />
+    </label>
+    <label>متوسط ساعات الذروة الشمسية في منطقتك (ساعة/يوم):
+      <input id="sunHours" type="number" value="5.5" step="0.1" />
+    </label>
+    <label>أيام الاستقلالية بدون شمس (Autonomy Days):
+      <input id="days" type="number" value="1.5" step="0.5" />
+    </label>
+    <label>جهد نظام البطاريات (فولت: 12 / 24 / 48):
+      <input id="volts" type="number" value="48" />
+    </label>
+    <button onclick="calc()">احسب مكونات المنظومة</button>
+    <div id="output" class="res"></div>
+  </div>
+  <script>
+    function calc() {
+      const kwh = parseFloat(document.getElementById('kwh').value) || 0;
+      const sun = parseFloat(document.getElementById('sunHours').value) || 5;
+      const days = parseFloat(document.getElementById('days').value) || 1;
+      const volts = parseFloat(document.getElementById('volts').value) || 48;
+
+      const pvKw = (kwh / (sun * 0.78));
+      const panels550 = Math.ceil((pvKw * 1000) / 550);
+      const batteryKwh = (kwh * days) / 0.8; // DoD 80% للبطاريات الليثيوم
+      const batteryAh = Math.ceil((batteryKwh * 1000) / volts);
+
+      document.getElementById('output').innerHTML = `
+        <strong>النتائج الهندسية التقديرية:</strong><br/>
+        • قدرة الألواح المطلوبة: <b>${pvKw.toFixed(2)} kWp</b> (${panels550} لوح بقدرة 550W)<br/>
+        • سعة البطاريات المطلوبة (LiFePO4): <b>${batteryKwh.toFixed(2)} kWh</b> (${batteryAh} Ah @ ${volts}V)<br/>
+        • قدرة الإنفرتر الموصى بها: <b>${Math.ceil(pvKw * 1.25)} kW</b>
+      `;
+    }
+    calc();
+  </script>
+</body>
+</html>

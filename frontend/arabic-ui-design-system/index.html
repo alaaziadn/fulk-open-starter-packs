@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نظام التصميم العربي — Fulk UI Kit v1.0</title>
+  <link rel="stylesheet" href="tokens.css" />
+</head>
+<body>
+  <header style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+    <div>
+      <h1 style="margin:0;">نظام التصميم العربي الموحد (RTL Design System)</h1>
+      <p style="margin:4px 0 0;opacity:0.75;">مكونات CSS Tokens قياسية للواجهات العربية الأوفلاين</p>
+    </div>
+    <button class="fulk-btn secondary" onclick="document.documentElement.setAttribute('data-theme', document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark')">تبديل الثيم</button>
+  </header>
+
+  <main class="fulk-grid">
+    <section class="fulk-card">
+      <span class="fulk-badge">الأزرار</span>
+      <h3>أزرار التفاعل</h3>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="fulk-btn">أساسي</button>
+        <button class="fulk-btn secondary">ثانوي</button>
+        <button class="fulk-btn success">تأكيد</button>
+      </div>
+    </section>
+
+    <section class="fulk-card">
+      <span class="fulk-badge">النماذج</span>
+      <h3>حقول الإدخال RTL</h3>
+      <input type="text" placeholder="أدخل اسم المشروع..." style="width:100%;padding:10px;border-radius:10px;border:1px solid #cbd5e1;" />
+    </section>
+  </main>
+</body>
+</html>
